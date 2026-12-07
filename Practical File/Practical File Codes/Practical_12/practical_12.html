@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CSS Selectors &amp; Specificity</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #fff; color: #000; }
+    p { color: #374151; }
+    .bio { color: #15803d; }
+    #imp-note { color: #c8102e; font-weight: bold; }
+    a[target="_blank"] { color: #d97706; font-weight: bold; }
+    .card > h2 { border-bottom: 2px solid #c8102e; padding-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Student: Kartik Sharma (2610990727)</h2>
+    <p>Normal paragraph with element selector (charcoal).</p>
+    <p class="bio">Class selector overriding tag selector (green).</p>
+    <p class="bio" id="imp-note">ID selector overriding both tag and class (Chitkara Red).</p>
+    <a href="https://github.com/kartiksharma0727" target="_blank">My GitHub Account (kartiksharma0727)</a>
+  </div>
+</body>
+</html>
