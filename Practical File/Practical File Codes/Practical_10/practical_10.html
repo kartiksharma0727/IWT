@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Student Portal</title>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.5; padding: 16px; margin: 0; background: #fff; }
+    .skip { position: absolute; top: -40px; left: 8px; background: #111827; color: #fff; padding: 6px 10px; }
+    .skip:focus { top: 8px; }
+    input:focus, button:focus, a:focus { outline: 3px solid #c8102e; outline-offset: 2px; }
+    .profile { display: flex; align-items: center; gap: 14px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <a href="#main-area" class="skip">Skip to Content</a>
+  <header>
+    <h1 style="margin:0 0 6px;">Chitkara Accessible Portal</h1>
+    <nav aria-label="Portal Navigation">
+      <a href="#info">Profile</a> | <a href="#form">Feedback</a>
+    </nav>
+    <hr>
+  </header>
+  <main id="main-area">
+    <section id="info">
+      <h2 style="margin:6px 0;">Student Details</h2>
+      <div class="profile">
+        <img src="assets/avatar.png" alt="Profile emblem of student Kartik Sharma" width="60" height="60" style="border-radius:6px;">
+        <p>Name: Kartik Sharma (Roll: 2610990727)</p>
+      </div>
+    </section>
+    <section id="form">
+      <h2 style="margin:6px 0;">Quick Query</h2>
+      <form action="#" method="POST">
+        <label for="fname">Full Name (Required):</label><br>
+        <input type="text" id="fname" required aria-required="true" value="Kartik Sharma"><br><br>
+        <label for="rollno">Roll No:</label><br>
+        <input type="text" id="rollno" aria-describedby="tip" value="2610990727"><br>
+        <small id="tip">Enter your 10-digit Chitkara roll number.</small><br><br>
+        <button type="submit">Submit</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

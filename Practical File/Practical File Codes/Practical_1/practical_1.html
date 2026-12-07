@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Client-Server &amp; HTTP DevTools</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f8fafc; color: #111827; }
+  .topbar { background: #c8102e; color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar h1 { margin: 0; font-size: 18px; }
+  .arch { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 14px 20px; background: #fff; border-bottom: 1px solid #e5e7eb; }
+  .node { border: 2px solid #c8102e; border-radius: 8px; padding: 10px 16px; text-align: center; background: #fef2f2; min-width: 150px; }
+  .node strong { display: block; font-size: 14px; }
+  .node span { font-size: 11px; color: #4b5563; }
+  .flow { text-align: center; font-size: 12px; font-weight: 600; color: #374151; line-height: 1.8; }
+  .devtools { margin: 12px 24px; border: 1px solid #d1d5db; border-radius: 6px; background: #1e1e1e; color: #e2e8f0; font-family: Consolas, monospace; font-size: 12px; overflow: hidden; }
+  .dt-tabs { background: #2d2d2d; padding: 6px 12px; border-bottom: 1px solid #404040; color: #9ca3af; }
+  .dt-tabs .active { color: #f87171; border-bottom: 2px solid #f87171; padding-bottom: 4px; font-weight: bold; }
+  .dt-body { display: grid; grid-template-columns: 1fr 1.5fr; }
+  .dt-left { border-right: 1px solid #404040; padding: 8px 12px; }
+  .dt-right { padding: 8px 12px; line-height: 1.55; }
+  .ok { color: #4ade80; font-weight: bold; }
+  .key { color: #fca5a5; }
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <h1>Client&ndash;Server Architecture &amp; HTTP Observation</h1>
+    <span style="font-size:12px;">Chitkara University | 2610990727</span>
+  </div>
+  <div class="arch">
+    <div class="node"><strong>Client (Chrome)</strong><span>Initiates HTTP Request</span></div>
+    <div class="flow">GET /index.html HTTP/1.1 &rarr;<br>&larr; 200 OK (HTML/CSS)</div>
+    <div class="node" style="background:#f9fafb; border-color:#374151;"><strong>Network / DNS</strong><span>TCP/TLS Transport</span></div>
+    <div class="flow">Forwards Packet &rarr;<br>&larr; Returns Payload</div>
+    <div class="node" style="background:#fff1f2; border-color:#991b1b;"><strong>Web Server</strong><span>Processes &amp; Responds</span></div>
+  </div>
+  <div class="devtools">
+    <div class="dt-tabs">Elements &nbsp; Console &nbsp; Sources &nbsp; <span class="active">Network</span> &nbsp; Performance</div>
+    <div class="dt-body">
+      <div class="dt-left">
+        <div><strong>Name &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Status &nbsp; Type</strong></div>
+        <div style="background:#3f1d24; padding:3px 4px; margin-top:4px;">index.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="ok">200</span> &nbsp;&nbsp;&nbsp; document</div>
+        <div style="padding:3px 4px;">styles.css &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="ok">200</span> &nbsp;&nbsp;&nbsp; stylesheet</div>
+        <div style="padding:3px 4px;">banner.png &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="ok">200</span> &nbsp;&nbsp;&nbsp; png</div>
+      </div>
+      <div class="dt-right">
+        <div><span class="key">Request URL:</span> http://127.0.0.1:5500/index.html</div>
+        <div><span class="key">Request Method:</span> GET</div>
+        <div><span class="key">Status Code:</span> <span class="ok">200 OK</span></div>
+        <div><span class="key">Response Headers:</span> Content-Type: text/html; charset=UTF-8 | Server: Live-Server</div>
+        <div><span class="key">Request Headers:</span> User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

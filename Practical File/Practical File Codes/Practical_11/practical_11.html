@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Inline, Internal &amp; External CSS</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { font-family: Georgia, serif; font-size: 16px; margin: 22px; background: #fff; }
+    #internal-box {
+      background-color: rgb(254, 242, 242);
+      border-left: 4px solid #c8102e;
+      padding: 1rem;
+      margin-bottom: 1em;
+    }
+    .subtitle { letter-spacing: 1px; text-transform: uppercase; color: #4b5563; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <h1 style="color: #b91c1c; text-align: center; text-decoration: underline;">
+    CSS Styling Methods &amp; Typography
+  </h1>
+  <p class="subtitle">Demonstrating Units (px, em, rem, %), Colors &amp; Text</p>
+  <div id="internal-box">
+    <h2>Styled via Internal CSS (#internal-box)</h2>
+    <p>Uses RGB background, Chitkara Red border color, and rem/em spacing units.</p>
+  </div>
+  <div class="external-card">
+    <h2>Styled via External CSS (.external-card)</h2>
+    <p class="lead-text">
+      Uses font-weight, line-height, percentage width, and text alignment from styles.css.
+    </p>
+  </div>
+</body>
+</html>
